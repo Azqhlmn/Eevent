@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ===== Asas ===== */
+:root{--eh-primary:#3d5af1;--eh-primary-2:#6a82fb;--eh-dark:#2b3a67}
+body.eh-ui-body{
+  font-family:'Poppins','Segoe UI',Arial,sans-serif;color:#1f2a44;
+  background:linear-gradient(135deg,#eef1fb 0%,#dbe3ff 55%,#e9defa 100%) fixed;
+  position:relative;
+}
+/* Bulatan lembut di latar */
+body.eh-ui-body::before,body.eh-ui-body::after{
+  content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;
+}
+body.eh-ui-body::before{width:420px;height:420px;background:#8da2ff;top:-120px;left:-100px}
+body.eh-ui-body::after{width:380px;height:380px;background:#d0a7ff;bottom:-120px;right:-80px}
+.eh-muted{color:#6b7391}
+
+/* ===== Login / Register ===== */
+.eh-brand-badge{
+  width:68px;height:68px;border-radius:20px;color:#fff;font-size:30px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--eh-primary),var(--eh-primary-2));
+  box-shadow:0 12px 28px rgba(61,90,241,.4);
+}
+.eh-page-title{font-weight:800;font-size:2.2rem;color:var(--eh-dark);letter-spacing:-.5px}
+.eh-page-subtitle{color:#5b6684;font-size:1rem;max-width:420px}
+
+/* ===== Kad ===== */
+.eh-card{
+  border:0;border-radius:22px;background:rgba(255,255,255,.88);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 14px 40px rgba(43,58,103,.14);
+  animation:eh-fade-up .5s ease both;
+}
+.eh-card.p-3{transition:transform .2s ease,box-shadow .2s ease}
+.eh-card.p-3:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(61,90,241,.22)}
+.eh-card .form-control,.eh-card .form-select{padding:.65rem .85rem;border-radius:12px;border-color:#d6dcf0}
+.eh-card .form-control:focus,.eh-card .form-select:focus{
+  border-color:var(--eh-primary);box-shadow:0 0 0 .2rem rgba(61,90,241,.15)}
+.eh-card .input-group-text{border-radius:12px 0 0 12px;background:#eef1fb;border-color:#d6dcf0;color:var(--eh-primary)}
+.eh-card .input-group .form-control{border-radius:0 12px 12px 0}
+
+/* ===== Butang ===== */
+.btn-eh-primary{
+  background:linear-gradient(135deg,var(--eh-primary),var(--eh-primary-2));border:0;color:#fff;
+  font-weight:600;padding:.7rem 1.1rem;border-radius:12px;
+  box-shadow:0 8px 18px rgba(61,90,241,.3);transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn-eh-primary:hover{color:#fff;transform:translateY(-2px);box-shadow:0 12px 24px rgba(61,90,241,.4)}
+.btn-eh-soft{background:#eef1fb;color:var(--eh-dark);border:0;font-weight:600;padding:.7rem 1.1rem;border-radius:12px}
+.btn-eh-soft:hover{background:#dbe3ff;color:var(--eh-dark)}
+
+/* ===== Topbar dan sidebar ===== */
+.eh-topbar{
+  min-height:60px;background:linear-gradient(90deg,var(--eh-dark),var(--eh-primary));
+  box-shadow:0 6px 20px rgba(43,58,103,.25);
+}
+.eh-sidebar .list-group-item{
+  border:0;border-radius:14px;margin-bottom:8px;padding:.75rem 1rem;color:var(--eh-dark);
+  font-weight:600;background:rgba(255,255,255,.7);transition:all .18s ease;
+}
+.eh-sidebar .list-group-item:hover{background:#fff;transform:translateX(4px);color:var(--eh-primary)}
+.eh-sidebar .list-group-item.active{
+  background:linear-gradient(135deg,var(--eh-primary),var(--eh-primary-2));color:#fff;
+  box-shadow:0 8px 18px rgba(61,90,241,.3);
+}
+
+/* ===== Statistik ===== */
+.eh-stat-number{
+  font-size:2.2rem;font-weight:800;line-height:1.2;
+  background:linear-gradient(135deg,var(--eh-primary),#8a5cf6);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--eh-primary);
+}
+
+/* ===== Jadual ===== */
+.table{--bs-table-bg:transparent}
+.table thead th{
+  background:#eef1fb;color:var(--eh-dark);font-size:.78rem;text-transform:uppercase;
+  letter-spacing:.6px;border-bottom:0;padding:.9rem 1rem;
+}
+.table tbody td{padding:.9rem 1rem;border-color:#edf0fa}
+.table-hover tbody tr:hover{background:rgba(61,90,241,.05)}
+.table-responsive{border-radius:22px;overflow:hidden}
+.badge{font-weight:600;padding:.45em .75em;border-radius:999px}
+.alert{border:0;box-shadow:0 6px 16px rgba(43,58,103,.08)}
+
+/* ===== Tiket ===== */
+.eh-ticket-code{
+  font-family:Consolas,'Courier New',monospace;font-weight:700;letter-spacing:.5px;white-space:nowrap;
+  background:linear-gradient(135deg,#eef1fb,#e3e8ff);color:var(--eh-dark);
+  padding:.3rem .7rem;border-radius:10px;border:1px dashed #9fb0ff;
+}
+
+/* ===== Animasi ===== */
+@keyframes eh-fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.eh-card{animation:none}.eh-card.p-3,.btn-eh-primary,.eh-sidebar .list-group-item{transition:none}}
