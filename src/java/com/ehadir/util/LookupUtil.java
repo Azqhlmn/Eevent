@@ -1,6 +1,7 @@
 package com.ehadir.util;
 
 import com.ehadir.bean.Category;
+import com.ehadir.bean.Club;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -20,6 +21,21 @@ public class LookupUtil {
                 Category c = new Category();
                 c.setCategoryId(rs.getInt("category_id"));
                 c.setCategoryName(rs.getString("category_name"));
+                list.add(c);
+            }
+        }
+        return list;
+    }
+
+    public static List<Club> loadClubs(Connection con) throws SQLException {
+        List<Club> list = new ArrayList<Club>();
+        try (PreparedStatement ps = con.prepareStatement(
+                "SELECT club_id, club_name FROM clubs ORDER BY club_name");
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Club c = new Club();
+                c.setClubId(rs.getInt("club_id"));
+                c.setClubName(rs.getString("club_name"));
                 list.add(c);
             }
         }

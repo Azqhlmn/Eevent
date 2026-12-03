@@ -12,4 +12,8 @@
        class="list-group-item list-group-item-action<%= uri.endsWith("/admin/manageEvents.jsp") ? " active" : "" %>">
         <i class="fa-solid fa-calendar-xmark me-2"></i>Manage Events
     </a>
+    <a href="<%= ctx %>/admin/manageCommittee.jsp"
+       class="list-group-item list-group-item-action<%= uri.endsWith("/admin/manageCommittee.jsp") ? " active" : "" %>">
+        <i class="fa-solid fa-users-gear me-2"></i>Manage Committee
+    </a>
 </div>
